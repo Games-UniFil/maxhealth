@@ -50,7 +50,7 @@ Os hábitos se tornam mecânica de jogo:
 - A tela de Configurações permite ajustar o volume da música e dos efeitos, com preferência mantida no navegador.
 - A HUD exibe barra de vida, pontuação, recorde, saldo de moedas e botões de itens.
 
-Os detalhes completos constam no [Game Design Document](GAME_DESIGN_DOCUMENT.md).
+Os detalhes completos constam no [Game Design Document](../gameDesignDocument/GAME_DESIGN_DOCUMENT.md).
 
 ## 7. Escopo Técnico e Restrições
 

@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://byw1dresukq8a" path="res://scripts/game_over.gd" id="1_sc4lk"]
 
-[node name="game_over" type="CanvasLayer"]
+[node name="game_over" type="CanvasLayer" unique_id=318777417]
 layer = 10
 script = ExtResource("1_sc4lk")
 
-[node name="Raiz" type="Control" parent="."]
+[node name="Raiz" type="Control" parent="." unique_id=562629187]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fundo" type="ColorRect" parent="Raiz"]
+[node name="Fundo" type="ColorRect" parent="Raiz" unique_id=362882389]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="Centro" type="CenterContainer" parent="Raiz"]
+[node name="Centro" type="CenterContainer" parent="Raiz" unique_id=1706904188]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,44 +31,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Caixa" type="VBoxContainer" parent="Raiz/Centro"]
+[node name="Caixa" type="VBoxContainer" parent="Raiz/Centro" unique_id=1890788099]
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Titulo" type="Label" parent="Raiz/Centro/Caixa"]
+[node name="Titulo" type="Label" parent="Raiz/Centro/Caixa" unique_id=1227375534]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "FIM DE JOGO"
 horizontal_alignment = 1
 
-[node name="Pontos" type="Label" parent="Raiz/Centro/Caixa"]
+[node name="Pontos" type="Label" parent="Raiz/Centro/Caixa" unique_id=83432695]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "PONTOS: 0"
 horizontal_alignment = 1
 
-[node name="Recorde" type="Label" parent="Raiz/Centro/Caixa"]
+[node name="Recorde" type="Label" parent="Raiz/Centro/Caixa" unique_id=1394587358]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "RECORDE: 0"
 horizontal_alignment = 1
 
-[node name="Moedas" type="Label" parent="Raiz/Centro/Caixa"]
+[node name="Moedas" type="Label" parent="Raiz/Centro/Caixa" unique_id=1854774576]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
 theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 30
 text = "MOEDAS GANHAS: +0"
 horizontal_alignment = 1
 
-[node name="BotaoMenu" type="Button" parent="Raiz/Centro/Caixa"]
+[node name="BotaoReiniciar" type="Button" parent="Raiz/Centro/Caixa" unique_id=232026788]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 26
-text = "Voltar ao Menu"
+text = "Jogar Novamente"
 
-[node name="BotaoLoja" type="Button" parent="Raiz/Centro/Caixa"]
+[node name="BotaoLoja" type="Button" parent="Raiz/Centro/Caixa" unique_id=2144412648]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Abrir Loja"
+
+[node name="BotaoMenu" type="Button" parent="Raiz/Centro/Caixa" unique_id=1893761302]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Voltar ao Menu"

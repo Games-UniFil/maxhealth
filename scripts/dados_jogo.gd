@@ -19,8 +19,12 @@ var xp : int = 0
 var volume_musica : float = 0.8
 var volume_sfx : float = 0.8
 const ARQUIVO_CONFIG : String = "user://config.cfg"
-const MUSICA_MENU : String = "res://audios/menu.ogg"
+
+const MUSICA_MENU : String = "res://audios/trilhasSonoras/menu.ogg"
+const MUSICA_JOGO : String = "res://audios/trilhasSonoras/jogo.ogg" # <-- AJUSTE O NOME DO ARQUIVO AQUI SE NECESSÁRIO
+
 var _player_menu : AudioStreamPlayer
+var _player_jogo : AudioStreamPlayer
 var _quer_musica_menu : bool = false
 
 # Itens da loja. São consumíveis: "quantidade" é quanto o jogador
@@ -35,7 +39,38 @@ var itens := {
 func _ready() -> void:
 	_registrar_atalhos()
 	_carregar_config()
+	_configurar_cursor()
 
+func _configurar_cursor() -> void:
+	var caminho := "res://sprites/cursor/cursor.png" 
+	var caminho_absoluto := ProjectSettings.globalize_path(caminho)
+	
+	var img := Image.new()
+	var erro := img.load(caminho_absoluto)
+	if erro != OK:
+		push_warning("Não foi possível carregar o cursor em: " + caminho)
+		return
+
+	img.convert(Image.FORMAT_RGBA8)
+
+	for y in range(img.get_height()):
+		for x in range(img.get_width()):
+			var cor : Color = img.get_pixel(x, y)
+			var eh_neutro : bool = absf(cor.r - cor.g) < 0.08 and absf(cor.g - cor.b) < 0.08
+			if eh_neutro and cor.r > 0.25:
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+
+
+	var area_util : Rect2i = img.get_used_rect()
+	if area_util.has_area():
+		img = img.get_region(area_util)
+
+	img.resize(32, 32, Image.INTERPOLATE_NEAREST)
+
+	var nova_tex := ImageTexture.create_from_image(img)
+	Input.set_custom_mouse_cursor(nova_tex, Input.CURSOR_ARROW, Vector2(2, 2))
+	# Aplica também para quando passar o mouse em cima de botões (CURSOR_POINTING_HAND)
+	Input.set_custom_mouse_cursor(nova_tex, Input.CURSOR_POINTING_HAND, Vector2(2, 2))
 
 # Ganha XP e converte automaticamente em moedas (100 XP = 1 moeda)
 func adicionar_xp(qtd: int) -> void:
@@ -86,6 +121,8 @@ func volume_musica_db() -> float:
 func aplicar_volumes() -> void:
 	if _player_menu != null:
 		_player_menu.volume_db = volume_musica_db()
+	if _player_jogo != null:
+		_player_jogo.volume_db = volume_musica_db()
 
 
 func salvar_config() -> void:
@@ -102,27 +139,59 @@ func _carregar_config() -> void:
 		volume_sfx = clampf(float(cfg.get_value("audio", "sfx", 0.8)), 0.0, 1.0)
 
 
-# Música do menu/configurações: toca em loop e continua ao trocar entre as duas telas
+const TEMPO_FADE_MUSICA : float = 0.6 # duração da transição em segundos
+
+func _fazer_fade_audio(player: AudioStreamPlayer, volume_final_db: float, parar_ao_fim: bool = false) -> void:
+	if player == null:
+		return
+	var tw := create_tween()
+	tw.tween_property(player, "volume_db", volume_final_db, TEMPO_FADE_MUSICA)
+	if parar_ao_fim:
+		tw.tween_callback(player.stop)
+
+
 func tocar_musica_menu() -> void:
+	parar_musica_jogo()
 	_quer_musica_menu = true
 	if _player_menu == null:
 		if not ResourceLoader.exists(MUSICA_MENU):
-			push_warning("Música do menu não encontrada: " + MUSICA_MENU)
 			return
 		_player_menu = AudioStreamPlayer.new()
 		_player_menu.stream = load(MUSICA_MENU)
 		ativar_loop(_player_menu.stream)
 		add_child(_player_menu)
-	_player_menu.volume_db = volume_musica_db()
+
 	if not _player_menu.playing:
+		_player_menu.volume_db = -40.0 # começa baixinho
 		_player_menu.play()
+	_fazer_fade_audio(_player_menu, volume_musica_db(), false)
 
 
 func parar_musica_menu() -> void:
 	_quer_musica_menu = false
-	if _player_menu != null:
-		_player_menu.stop()
+	if _player_menu != null and _player_menu.playing:
+		_fazer_fade_audio(_player_menu, -40.0, true) # abaixa suavemente e para
 
+
+func tocar_musica_jogo() -> void:
+	parar_musica_menu()
+	if _player_jogo == null:
+		if not ResourceLoader.exists(MUSICA_JOGO):
+			return
+		_player_jogo = AudioStreamPlayer.new()
+		_player_jogo.stream = load(MUSICA_JOGO)
+		ativar_loop(_player_jogo.stream)
+		add_child(_player_jogo)
+
+	if not _player_jogo.playing:
+		_player_jogo.volume_db = -40.0 # começa baixinho
+		_player_jogo.play()
+	_fazer_fade_audio(_player_jogo, volume_musica_db(), false)
+
+
+func parar_musica_jogo() -> void:
+	if _player_jogo != null and _player_jogo.playing:
+		_fazer_fade_audio(_player_jogo, -40.0, true)
 
 # Navegadores só liberam o áudio depois de um clique/tecla: se a música do menu
 # ainda não começou, tenta de novo na primeira interação do jogador.
@@ -141,7 +210,7 @@ func ativar_loop(stream: AudioStream) -> void:
 
 # Efeito sonoro simples. Ignora se o arquivo não existir.
 func tocar_sfx(nome: String) -> void:
-	var caminho := "res://audios/sfx_%s.wav" % nome
+	var caminho := "res://audios/efeitosSonoros/sfx_%s.wav" % nome
 	if not ResourceLoader.exists(caminho):
 		return
 	var p := AudioStreamPlayer.new()
@@ -150,3 +219,40 @@ func tocar_sfx(nome: String) -> void:
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
+var _camada_transicao : CanvasLayer
+var _tela_preta : ColorRect
+var _em_transicao : bool = false
+
+func mudar_cena(caminho_cena: String) -> void:
+	if _em_transicao:
+		return
+	_em_transicao = true
+
+	# Cria a cortina preta na primeira vez que for usada (Layer 100 fica por cima de tudo)
+	if _camada_transicao == null:
+		_camada_transicao = CanvasLayer.new()
+		_camada_transicao.layer = 100
+		_tela_preta = ColorRect.new()
+		_tela_preta.color = Color(0, 0, 0, 0)
+		_tela_preta.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_tela_preta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_camada_transicao.add_child(_tela_preta)
+		add_child(_camada_transicao)
+
+	# Bloqueia cliques enquanto a tela escurece (0.3 segundos)
+	_tela_preta.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tween_out := create_tween()
+	tween_out.tween_property(_tela_preta, "color:a", 1.0, 0.6)
+	await tween_out.finished
+
+	# Garante que o jogo não fique pausado caso venha do Game Over
+	get_tree().paused = false
+	get_tree().change_scene_to_file(caminho_cena)
+
+	# Clareia a nova tela suavemente (0.3 segundos)
+	var tween_in := create_tween()
+	tween_in.tween_property(_tela_preta, "color:a", 0.0, 0.6)
+	await tween_in.finished
+
+	_tela_preta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_em_transicao = false

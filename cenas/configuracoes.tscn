@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://xcu6l7kkox67"]
 
-[ext_resource type="Script" path="res://scripts/configuracoes.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://cj2g4alwmj0ra" path="res://scripts/configuracoes.gd" id="1_cfg"]
+[ext_resource type="Texture2D" uid="uid://e4npvro6nldb" path="res://sprites/configuracoes/configuracoes.jpg" id="2_7k442"]
 
-[node name="Configuracoes" type="Control"]
+[node name="Configuracoes" type="Control" unique_id=922826147]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,95 +12,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cfg")
 
-[node name="Fundo" type="ColorRect" parent="."]
+[node name="Fundo" type="TextureRect" parent="." unique_id=148671246]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.09, 0.12, 0.2, 1)
+texture = ExtResource("2_7k442")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Centro" type="CenterContainer" parent="."]
+[node name="Centro" type="CenterContainer" parent="." unique_id=648959881]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -68.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Caixa" type="VBoxContainer" parent="Centro"]
+[node name="Caixa" type="VBoxContainer" parent="Centro" unique_id=235842846]
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Titulo" type="Label" parent="Centro/Caixa"]
+[node name="Titulo" type="Label" parent="Centro/Caixa" unique_id=1016277309]
 layout_mode = 2
 theme_override_font_sizes/font_size = 52
 text = "CONFIGURAÇÕES"
 horizontal_alignment = 1
 
-[node name="LinhaMusica" type="HBoxContainer" parent="Centro/Caixa"]
+[node name="LinhaMusica" type="HBoxContainer" parent="Centro/Caixa" unique_id=1727609371]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Rotulo" type="Label" parent="Centro/Caixa/LinhaMusica"]
+[node name="Rotulo" type="Label" parent="Centro/Caixa/LinhaMusica" unique_id=541334290]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Volume Música"
 
-[node name="Slider" type="HSlider" parent="Centro/Caixa/LinhaMusica"]
+[node name="Slider" type="HSlider" parent="Centro/Caixa/LinhaMusica" unique_id=645400434]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 size_flags_vertical = 4
-step = 1.0
 value = 80.0
 
-[node name="Valor" type="Label" parent="Centro/Caixa/LinhaMusica"]
+[node name="Valor" type="Label" parent="Centro/Caixa/LinhaMusica" unique_id=433535880]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "80%"
 
-[node name="LinhaSfx" type="HBoxContainer" parent="Centro/Caixa"]
+[node name="LinhaSfx" type="HBoxContainer" parent="Centro/Caixa" unique_id=660905684]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Rotulo" type="Label" parent="Centro/Caixa/LinhaSfx"]
+[node name="Rotulo" type="Label" parent="Centro/Caixa/LinhaSfx" unique_id=2044283627]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Volume SFX"
 
-[node name="Slider" type="HSlider" parent="Centro/Caixa/LinhaSfx"]
+[node name="Slider" type="HSlider" parent="Centro/Caixa/LinhaSfx" unique_id=610968182]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 size_flags_vertical = 4
-step = 1.0
 value = 80.0
 
-[node name="Valor" type="Label" parent="Centro/Caixa/LinhaSfx"]
+[node name="Valor" type="Label" parent="Centro/Caixa/LinhaSfx" unique_id=107748126]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "80%"
 
-[node name="TituloControles" type="Label" parent="Centro/Caixa"]
+[node name="TituloControles" type="Label" parent="Centro/Caixa" unique_id=779782644]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "CONTROLES"
 horizontal_alignment = 1
 
-[node name="Controles" type="Label" parent="Centro/Caixa"]
+[node name="Controles" type="Label" parent="Centro/Caixa" unique_id=507312863]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Pular: ESPAÇO, W ou SETA PARA CIMA\nDeslizar (segure): S ou SETA PARA BAIXO\nUsar itens: teclas 1, 2 e 3 (ou clique nos botões)\nIniciar a partida: ESPAÇO ou ENTER"
+text = "Pular: W ou SETA PARA CIMA
+Deslizar (segure): S ou SETA PARA BAIXO
+Usar itens: teclas 1, 2 e 3 (ou clique nos botões)
+Iniciar a partida: ESPAÇO ou ENTER"
 horizontal_alignment = 1
 
-[node name="Voltar" type="Button" parent="Centro/Caixa"]
+[node name="Voltar" type="Button" parent="Centro/Caixa" unique_id=118844088]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 26
-text = "Voltar"
+text = "Voltar ao Menu"

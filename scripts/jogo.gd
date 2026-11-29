@@ -16,14 +16,14 @@ var pombo_alt := [200, 390]
 # Itens coletáveis (sprites). Troque pelos seus caminhos aqui.
 # ---------------------------------------------------------------
 const ITENS_BONS := [
-	"res://IMGS/itens/maca.png",
-	"res://IMGS/itens/brocolis.png",
-	"res://IMGS/itens/peso.png",
+	"res://sprites/consumiveis_saudaveis/maca.png",
+	"res://sprites/consumiveis_saudaveis/brocolis.png",
+	"res://sprites/consumiveis_saudaveis/peso.png",
 ]
 const ITENS_RUINS := [
-	"res://IMGS/itens/ruim_refri.png",
-	"res://IMGS/itens/hamburguer.png",
-	"res://IMGS/itens/ruim_donut.png",
+	"res://sprites/consumiveis_prejudiciais/refri.png",
+	"res://sprites/consumiveis_prejudiciais/hamburguer.png",
+	"res://sprites/consumiveis_prejudiciais/donut.png",
 ]
 var texturas_bons : Array = []
 var texturas_ruins : Array = []
@@ -73,13 +73,15 @@ const MAX_DIFICULDADE : int = 2
 var score : float
 const SCORE_MODIFIER : int = 10
 
-const START_SPEED : float = 10.0
-const MAX_SPEED : float = 25.0
-const SPEED_MODIFIER : int = 5000
+const START_SPEED : float = 13.0
+const MAX_SPEED : float = 32.0
+const SPEED_MODIFIER : int = 3000
 var speed : float
 
 var screen_size : Vector2i
 var ground_height : int
+var largura_chao : float          # distância do salto do chão (metade do sprite de 2 blocos)
+var _corrida_paga : int = 0       # pontos de corrida que já viraram XP
 var game_running : bool
 var ultimo_obstaculo
 var ultimo_obs_x : float = -100000.0
@@ -89,15 +91,23 @@ var moedas_inicio : int = 0
 
 
 func _ready():
-	screen_size = get_window().size
-	ground_height = $chao.get_node("Sprite2D").texture.get_height()
+	# tamanho do mundo, lido das configurações do projeto (não da janela)
+	screen_size = Vector2i(
+		ProjectSettings.get_setting("display/window/size/viewport_width"),
+		ProjectSettings.get_setting("display/window/size/viewport_height")
+	)
+	var sprite_chao = $chao.get_node("Sprite2D")
+	ground_height = sprite_chao.texture.get_height()
+	# sprite de 2 blocos iguais (2304 = 2 x 1152): o salto é de 1 bloco
+	largura_chao = sprite_chao.texture.get_width() * sprite_chao.scale.x / 2.0
+	if largura_chao <= 0.0:
+		largura_chao = float(screen_size.x)
+
 	texturas_bons = _carregar_texturas(ITENS_BONS)
 	texturas_ruins = _carregar_texturas(ITENS_RUINS)
 	hud.item_pressionado.connect(usar_item)
-	# música do jogo: em loop, e para a música do menu
-	DadosJogo.parar_musica_menu()
-	DadosJogo.ativar_loop($Musica.stream)
-	$Musica.volume_db = DadosJogo.volume_musica_db()
+	DadosJogo.tocar_musica_jogo()
+
 	new_game()
 
 
@@ -124,6 +134,7 @@ func new_game():
 	hud.set_vida(vida, false)
 	hud.set_moedas(DadosJogo.moedas)
 	_atualizar_hud_itens()
+	_corrida_paga = 0
 	show_score()
 
 	$MSG_INI/Control/Recorde.text = "RECORDE: " + str(DadosJogo.recorde)
@@ -146,8 +157,20 @@ func new_game():
 	$Camera2D.position = CAM_START_POS
 	$chao.position = Vector2i(0, 0)
 
-	$MSG_INI/Control/Iniciar.show()
+	_iniciar_contagem()
 
+func _iniciar_contagem() -> void:
+	var label_iniciar = $MSG_INI/Control/Iniciar
+	label_iniciar.show()
+
+	for numero in ["3", "2", "1"]:
+		label_iniciar.text = numero
+		await get_tree().create_timer(1.0).timeout
+
+	label_iniciar.text = "VAI!"
+	game_running = true
+	await get_tree().create_timer(0.5).timeout
+	label_iniciar.hide()
 
 func _process(delta):
 	if game_running:
@@ -160,15 +183,24 @@ func _process(delta):
 		gerar_obs()
 		gerar_itens()
 
-		$Menino.position.x += speed
-		$Camera2D.position.x += speed
+		$Menino.position.x += speed * delta * 60.0
+		$Camera2D.position.x += speed * delta * 60.0
 
 		# a pontuação usa a velocidade normal (o relógio não deve "custar" pontos)
-		score += base_speed
+		score += base_speed * delta * 60.0
+
+		# cada ponto de corrida vira 1 XP (100 XP = 1 moeda, convertido no DadosJogo)
+		var corrida : int = int(score / SCORE_MODIFIER)
+		if corrida > _corrida_paga:
+			DadosJogo.adicionar_xp(corrida - _corrida_paga)
+			_corrida_paga = corrida
+			hud.set_moedas(DadosJogo.moedas)
+
 		show_score()
 
-		if $Camera2D.position.x - $chao.position.x > screen_size.x * 1.5:
-			$chao.position.x += screen_size.x
+		# chão infinito: salta 1 bloco quando a câmera passa de 1,5 bloco
+		while $Camera2D.position.x - $chao.position.x > largura_chao * 1.5:
+			$chao.position.x += largura_chao
 
 		for obs in obstaculos.duplicate():
 			if obs.position.x < ($Camera2D.position.x - screen_size.x):
@@ -176,12 +208,6 @@ func _process(delta):
 		for it in itens_mundo.duplicate():
 			if it.position.x < ($Camera2D.position.x - screen_size.x):
 				remover_item(it)
-
-	else:
-		# Só permite iniciar se o menino ainda estiver vivo
-		if not $Menino.morreu and not finalizando_partida and Input.is_action_just_pressed("ui_accept"):
-			game_running = true
-			$MSG_INI/Control/Iniciar.hide()
 
 
 func _unhandled_input(event):
@@ -212,9 +238,9 @@ func _tem_algo_perto(x: float, lista: Array, dist: float) -> bool:
 
 
 func gerar_obs():
-	if obstaculos.is_empty() or _x_ultimo_obs() < _x_ref() + randi_range(50, 500):
-		# não nasce em cima de um item
-		if _tem_algo_perto(screen_size.x + _x_ref() + 150.0, itens_mundo, DIST_SEGURA):
+	var espaco_max : int = maxi(220, 420 - (dificuldade * 90))
+	if obstaculos.is_empty() or _x_ultimo_obs() < _x_ref() + randi_range(40, espaco_max):
+		if _tem_algo_perto(screen_size.x + _x_ref() + 150.0, itens_mundo, 250.0):
 			return
 
 		var spawnar_pombo = false
@@ -237,7 +263,8 @@ func gerar_obs():
 				var obs_alt = obs.get_node("Sprite2D").texture.get_height()
 				var obs_escala = obs.get_node("Sprite2D").scale
 
-				var obs_x : int = screen_size.x + _x_ref() + 100 + (i * 100)
+				# (i * 65) deixa as placas mais juntas para o Menino não cair no vão entre elas
+				var obs_x : int = screen_size.x + _x_ref() + 100 + (i * 65)
 				var obs_y : int = screen_size.y - ground_height - (obs_alt * obs_escala.y / 2) + 60
 
 				ultimo_obstaculo = obs
@@ -261,6 +288,12 @@ func colidir_obs(body, obs):
 	if body.name != "Menino":
 		return
 	if finalizando_partida or body.morreu or invulneravel > 0.0:
+		return
+
+	# Se o Menino está caindo (velocity.y > 0) e vem por cima do obstáculo (pombo ou placa),
+	# ele quica para cima sem morrer e sem gastar escudo/maçã!
+	if body.velocity.y > 0 and body.global_position.y < obs.global_position.y:
+		body.velocity.y = -500.0
 		return
 
 	if escudo_ativo:

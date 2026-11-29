@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckrqrk2a8m0la" path="res://cenas/menino.tscn" id="2_1frua"]
 [ext_resource type="PackedScene" uid="uid://dqmdslx8gdye6" path="res://cenas/chao.tscn" id="3_1frua"]
 [ext_resource type="PackedScene" uid="uid://bq8yyp3qkpdst" path="res://cenas/MSG_INI.tscn" id="4_bkotw"]
-[ext_resource type="AudioStream" uid="uid://dqfpvtcpkvw13" path="res://audios/jogo.ogg" id="6_srya6"]
+[ext_resource type="AudioStream" uid="uid://xbq0hijhwsrg" path="res://audios/trilhasSonoras/jogo.ogg" id="6_srya6"]
 [ext_resource type="PackedScene" uid="uid://d0lfjm3t1eg5i" path="res://cenas/hud.tscn" id="8_hud"]
 
 [node name="Node2D" type="Node2D" unique_id=1221314552]
@@ -28,6 +28,5 @@ scale = Vector2(2, 2)
 
 [node name="Musica" type="AudioStreamPlayer" parent="." unique_id=841055350]
 stream = ExtResource("6_srya6")
-autoplay = true
 
 [node name="HUD" parent="." unique_id=1706257081 instance=ExtResource("8_hud")]

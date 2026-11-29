@@ -37,4 +37,4 @@ func tentar_comprar(id_item: String):
 
 func _on_voltar_pressed():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://cenas/Menu.tscn")
+	DadosJogo.mudar_cena("res://cenas/Menu.tscn")

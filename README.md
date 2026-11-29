@@ -15,7 +15,7 @@ O projeto está alinhado ao ODS 3 (Saúde e Bem-Estar) da Organização das Naç
 | Ação | Teclas |
 |---|---|
 | Iniciar a corrida | `Espaço` ou `Enter` |
-| Pular | `Espaço`, `W` ou `↑` |
+| Pular | `W` ou `↑` |
 | Deslizar | `S` ou `↓` (mantida pressionada) |
 | Queda rápida | `S` ou `↓` pressionada durante o salto |
 | Usar Maçã Dourada, Escudo ou Relógio | `1`, `2` e `3` (ou botões da HUD) |
@@ -28,7 +28,7 @@ O jogo requer computador com navegador atualizado e teclado. Não há suporte a 
 - **Itens prejudiciais** (refrigerante, hambúrguer e donut) reduzem a barra de vida.
 - **Obstáculos** (placas e pombos) causam derrota imediata, exceto quando há proteção ativa.
 - **Barra de vida:** a partida termina quando a barra atinge a zona vermelha. Ao ser completada, a barra concede pontos extras e retorna ao ponto médio.
-- **Progressão:** o XP acumulado é convertido em moedas, utilizadas na loja para adquirir itens de proteção.
+- **Progressão:** o XP acumulado é convertido em moedas, utilizadas na loja, acessível pelo menu inicial e pela tela de fim de jogo, para adquirir itens de proteção.
 - **Dificuldade:** a velocidade e a quantidade de obstáculos aumentam de forma gradual e contínua, sem fases separadas.
 - **Sessão de jogo:** moedas, estoque de itens e recorde permanecem durante a sessão do navegador, e os volumes de música e efeitos ficam salvos no navegador.
 
@@ -53,9 +53,9 @@ Os itens são consumíveis e ativados pelo jogador antes do perigo.
 
 ### Navegação entre telas
 
-Menu → Jogo → Fim de jogo → (Menu ou Loja) → Menu. O menu também dá acesso às Configurações, onde o volume da música e dos efeitos é ajustado e mantido no navegador.
+Menu → Jogo → Fim de jogo → (Jogar novamente, Loja ou Menu). O menu também dá acesso à Loja e às Configurações, onde o volume da música e dos efeitos é ajustado e mantido no navegador.
 
-![Wireframes das telas e fluxo de navegação](documents/imagens/wireframes_todas_as_telas.png)
+![Wireframes das telas e fluxo de navegação](documents/wireframes/wireframes_todas_as_telas.png)
 
 ## Tecnologias
 
@@ -73,12 +73,9 @@ MaxHealth-Game/
 ├── project.godot   # Projeto Godot na raiz do repositório
 ├── cenas/          # Cenas do jogo (.tscn) e script da loja
 ├── scripts/        # Scripts do jogo (GDScript)
-├── IMGS/           # Imagens do jogo (cenário, itens e interface)
-├── personagem/     # Sprites do personagem
-├── audios/         # Áudios utilizados pelo jogo
-├── documents/      # Vision Document, Game Design Document e imagens dos diagramas
-├── audio/          # Fontes das trilhas sonoras e dos efeitos sonoros
-├── sprites/        # Fontes dos sprites
+├── sprites/        # Sprites do jogo: personagem, itens, obstáculos, cenário e menu
+├── audios/         # Trilhas sonoras e efeitos sonoros
+├── documents/      # Vision Document, Game Design Document, diagramas e wireframes
 └── README.md
 ```
 
@@ -97,8 +94,8 @@ O projeto é aberto no Godot Engine 4.6 por meio da importação da raiz do repo
 
 ## Documentação
 
-- [Vision Document](documents/VISION_DOCUMENT.md)
-- [Game Design Document (GDD)](documents/GAME_DESIGN_DOCUMENT.md)
+- [Vision Document](documents/visionDocument/VISION_DOCUMENT.md)
+- [Game Design Document (GDD)](documents/gameDesignDocument/GAME_DESIGN_DOCUMENT.md)
 - [Portfólio do projeto](https://sites.google.com/edu.unifil.br/portflio-jogo/p%C3%A1gina-inicial)
 
 ## Impacto social

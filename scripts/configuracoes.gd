@@ -6,8 +6,7 @@ extends Control
 @onready var valor_musica: Label = $Centro/Caixa/LinhaMusica/Valor
 @onready var slider_sfx: HSlider = $Centro/Caixa/LinhaSfx/Slider
 @onready var valor_sfx: Label = $Centro/Caixa/LinhaSfx/Valor
-@onready var btn_voltar: Button = $Centro/Caixa/Voltar
-
+@onready var btn_voltar: Button = find_child("Voltar")
 
 func _ready():
 	DadosJogo.tocar_musica_menu()
@@ -18,8 +17,6 @@ func _ready():
 
 	slider_musica.value_changed.connect(_on_musica_mudou)
 	slider_sfx.value_changed.connect(_on_sfx_mudou)
-	# ao soltar o controle de efeitos, toca um som de exemplo
-	slider_sfx.drag_ended.connect(func(_mudou): DadosJogo.tocar_sfx("bom"))
 	btn_voltar.pressed.connect(_voltar)
 
 
@@ -47,4 +44,4 @@ func _atualizar_textos():
 
 func _voltar():
 	DadosJogo.salvar_config()
-	get_tree().change_scene_to_file("res://cenas/Menu.tscn")
+	DadosJogo.mudar_cena("res://cenas/Menu.tscn")

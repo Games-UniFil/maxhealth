@@ -1,25 +1,27 @@
 [gd_scene format=3 uid="uid://g4wtq5tbxpht"]
 
 [ext_resource type="Script" uid="uid://dvi72t7228y5k" path="res://cenas/loja.gd" id="1_pfxg8"]
-[ext_resource type="Texture2D" uid="uid://bhcw4u5aawcyo" path="res://IMGS/maça.png" id="1_sl1c7"]
-[ext_resource type="Texture2D" uid="uid://ctrvpd1dr82mr" path="res://IMGS/escudo.png" id="2_ixwyd"]
-[ext_resource type="Texture2D" uid="uid://bu5cr4opar0aa" path="res://IMGS/Relogio.png" id="3_uux2s"]
+[ext_resource type="Texture2D" uid="uid://nvix4cwgl44j" path="res://sprites/itens especiais/maca.png" id="1_sl1c7"]
+[ext_resource type="Texture2D" uid="uid://6gwgsh0w85vp" path="res://sprites/loja/loja.jpg" id="1_uux2s"]
+[ext_resource type="Texture2D" uid="uid://cuc4sseee461v" path="res://sprites/itens especiais/escudo.png" id="2_ixwyd"]
+[ext_resource type="Texture2D" uid="uid://b7jfk70hocovy" path="res://sprites/itens especiais/Relogio.png" id="3_uux2s"]
 
-[node name="Loja" type="Control" unique_id=305133165]
-layout_mode = 3
+[node name="Loja" type="TextureRect" unique_id=988039207]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_uux2s")
+expand_mode = 1
 script = ExtResource("1_pfxg8")
 
 [node name="MoedasLabel" type="Label" parent="." unique_id=1940279633]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 20.0
-offset_right = 330.0
-offset_bottom = 60.0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 245.0
+offset_bottom = 46.0
 theme_override_font_sizes/font_size = 28
 text = "Moedas:"
 
@@ -31,10 +33,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -450.0
-offset_top = -225.0
-offset_right = 450.0
-offset_bottom = 249.0
+offset_left = -441.0
+offset_top = -256.0
+offset_right = 459.0
+offset_bottom = 194.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 40
@@ -132,10 +134,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -137.0
-offset_top = -50.0
-offset_right = 137.0
+offset_left = -129.0
+offset_top = -55.0
+offset_right = 145.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Sair"
 icon_alignment = 2

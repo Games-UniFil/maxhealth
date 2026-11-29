@@ -19,6 +19,14 @@ config/icon="res://icon.svg"
 
 DadosJogo="*uid://demw473gs5sty"
 
+[display]
+
+window/size/mode=3
+window/size/borderless=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://cgndl3q3frlah"
+
 [input]
 
 run={

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtld31lelgkj2"]
 
-[ext_resource type="Texture2D" uid="uid://dfyvjss7ki0ve" path="res://IMGS/Placa2.png" id="1_7yssb"]
+[ext_resource type="Texture2D" path="res://sprites/obstaculos/placa2.png" id="1_7yssb"]
 
 [node name="Placa2" type="Area2D" unique_id=563900833]
 

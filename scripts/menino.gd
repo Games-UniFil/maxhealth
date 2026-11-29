@@ -11,8 +11,6 @@ const TEMPO_MAX_SLIDE: float = 0.8      # limite: depois disso levanta, mesmo se
 const ALTURA_SLIDE: float = 14.0        # altura da caixa de colisão deslizando (px locais)
 const FRAME_DEITADO: int = 6            # frame em que o menino está deitado (fica parado nele)
 const FRAME_LEVANTAR: int = 7           # frames 7 e 8 = levantando
-# Área que coleta itens quando deitado (o corpo fica baixo para passar sob a placa,
-# mas o sprite deitado é maior que ele). Em px locais.
 const COLETA_SLIDE: Vector2 = Vector2(56.0, 35.0)
 
 var morreu: bool = false
@@ -20,17 +18,12 @@ var deslizando: bool = false
 var levantando: bool = false
 var tempo_slide: float = 0.0
 var tempo_deitado: float = 0.0
-var _slide_bloqueado: bool = false   # depois do limite, só desliza de novo após soltar a tecla
+var _slide_bloqueado: bool = false
 
 # Efeitos de itens (o jogo.gd liga/desliga estes valores)
-var com_maca: bool = false:
-	set(v):
-		if v and not com_maca:
-			_maca_intro_ok = false
-		com_maca = v
+var com_maca: bool = false
 var com_escudo: bool = false
 var com_relogio: bool = false
-var _maca_intro_ok: bool = false
 
 var _tamanho_em_pe: Vector2
 var _pos_em_pe: Vector2
@@ -42,6 +35,10 @@ var _coleta_colisao: CollisionShape2D
 
 
 func _ready() -> void:
+	morreu = false
+	sprite.show()
+	sprite.modulate = Color.WHITE
+
 	# Cada instância usa a sua própria forma de colisão (vamos alterar o tamanho no slide)
 	colisao.shape = colisao.shape.duplicate()
 	_tamanho_em_pe = colisao.shape.size
@@ -49,20 +46,16 @@ func _ready() -> void:
 	_criar_area_coleta()
 
 	var frames := sprite.sprite_frames
-	# As animações de slide (normal e com cada item) tocam uma vez:
-	# agacha, fica deitado e levanta
 	for nome in ["slide", "slide_apple", "slide_shield", "slide_time"]:
 		if frames.has_animation(nome):
 			frames.set_animation_loop(nome, false)
 			frames.set_animation_speed(nome, 24.0)
-	# A animação "apple" original não repete; criamos uma versão em loop
-	# (só os frames de corrida) para continuar depois da introdução.
-	if not frames.has_animation("apple_loop"):
-		frames.add_animation("apple_loop")
-		frames.set_animation_loop("apple_loop", true)
-		frames.set_animation_speed("apple_loop", frames.get_animation_speed("apple"))
-		for i in range(6, frames.get_frame_count("apple")):
-			frames.add_frame("apple_loop", frames.get_frame_texture("apple", i))
+
+	# Garante que nenhuma animação de morte fique presa em loop
+	for nome_morte in ["die", "death", "morrer", "morte"]:
+		if frames.has_animation(nome_morte):
+			frames.set_animation_loop(nome_morte, false)
+			frames.set_animation_speed(nome_morte, 18.0) # velocidade ideal para ver desintegrando
 
 	sprite.animation_finished.connect(_on_animacao_terminou)
 	sprite.frame_changed.connect(_on_frame_mudou)
@@ -70,7 +63,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if morreu:
-		# Continua caindo até o chão se morrer no ar
+		# Continua caindo até o chão se morrer no ar, sem rodar outras animações
 		velocity.x = 0.0
 		velocity.y += GRAVITY * delta
 		move_and_slide()
@@ -83,12 +76,11 @@ func _physics_process(delta: float) -> void:
 		_slide_bloqueado = false
 
 	velocity.y += GRAVITY * delta
-	# Queda rápida (como no jogo do dinossauro): S no ar faz voltar ao chão mais rápido
 	if jogando and not no_chao and quer_slide:
 		velocity.y += GRAVITY * QUEDA_RAPIDA_EXTRA * delta
 
 	if jogando and no_chao:
-		if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up"):
+		if Input.is_action_just_pressed("ui_up"):
 			velocity.y = JUMP_SPEED
 			_parar_slide(false)
 		else:
@@ -98,13 +90,11 @@ func _physics_process(delta: float) -> void:
 				tempo_slide -= delta
 				tempo_deitado += delta
 				if tempo_deitado >= TEMPO_MAX_SLIDE:
-					# tempo máximo: levanta mesmo com a tecla apertada
 					_slide_bloqueado = true
 					_parar_slide(true)
 				elif not quer_slide and tempo_slide <= 0.0:
 					_parar_slide(true)
 	elif deslizando:
-		# saiu do chão (ex.: caiu de algum lugar): cancela o slide
 		_parar_slide(false)
 
 	# --- Escolha da animação ---
@@ -115,22 +105,27 @@ func _physics_process(delta: float) -> void:
 		levantando = false
 		_tocar_variante(_anim_com_item("jump"))
 	elif deslizando or levantando:
-		# troca para a versão do item (ex.: usou o escudo durante o slide) mantendo o frame
 		_tocar_variante(_anim_com_item("slide"))
 	else:
 		_tocar(_anim_corrida())
 
+	# --- Cor fixa da Maçã Dourada (sem alternar para azul) ---
+	if _tween_cor == null or not _tween_cor.is_running():
+		if com_maca:
+			sprite.modulate = Color(1.3, 1.05, 0.25) # Dourado brilhante constante
+		else:
+			sprite.modulate = Color.WHITE
+
 	move_and_slide()
 
 
-# Animação de corrida conforme o item ativo (prioridade: escudo > relógio > maçã)
+# Animação de corrida conforme o item ativo
 func _anim_corrida() -> StringName:
 	if com_escudo:
 		return &"shield"
 	if com_relogio:
 		return &"time"
-	if com_maca:
-		return &"apple_loop" if _maca_intro_ok else &"apple"
+	# Usa "run" com o brilho dourado constante acima (evita os frames azuis da transição antiga)
 	return &"run"
 
 
@@ -139,24 +134,18 @@ func _tocar(nome: StringName) -> void:
 		sprite.play(nome)
 
 
-# Nome da animação conforme o item ativo (mesma prioridade da corrida:
-# escudo > relógio > maçã). Ex.: "jump" -> "jump_shield"; "slide" -> "slide_time".
 func _anim_com_item(base: String) -> StringName:
 	var nome := base
 	if com_escudo:
 		nome = base + "_shield"
 	elif com_relogio:
 		nome = base + "_time"
-	elif com_maca:
-		nome = base + "_apple"
+	# Se estiver com maçã, usa a animação normal (pulo/slide) com o tom dourado aplicado
 	if sprite.sprite_frames.has_animation(nome):
 		return StringName(nome)
 	return StringName(base)
 
 
-# Troca para outra versão da mesma animação (pulo/slide) mantendo a mesma pose.
-# Compara a posição do frame dentro da imagem, porque as versões têm quantidades
-# diferentes de frames.
 func _tocar_variante(nome: StringName) -> void:
 	if sprite.animation == nome:
 		if not sprite.is_playing() and not (deslizando and sprite.frame >= FRAME_DEITADO):
@@ -182,8 +171,6 @@ func _pose_do_frame(frames: SpriteFrames, anim: StringName, indice: int) -> int:
 	return indice
 
 
-# Área própria para coletar itens (acompanha o tamanho do corpo; deitado, usa o
-# tamanho do sprite deitado para pegar itens baixos no caminho)
 func _criar_area_coleta() -> void:
 	var area := Area2D.new()
 	area.name = "AreaColeta"
@@ -203,7 +190,6 @@ func _comecar_slide() -> void:
 	levantando = false
 	tempo_slide = TEMPO_MIN_SLIDE
 	tempo_deitado = 0.0
-	# Caixa de colisão baixa: o fundo continua colado no chão
 	var fundo: float = _pos_em_pe.y + _tamanho_em_pe.y / 2.0
 	colisao.shape.size = Vector2(_tamanho_em_pe.x, ALTURA_SLIDE)
 	colisao.position = Vector2(_pos_em_pe.x, fundo - ALTURA_SLIDE / 2.0)
@@ -229,7 +215,6 @@ func _parar_slide(animar_levantada: bool) -> void:
 
 
 func _on_frame_mudou() -> void:
-	# Fica "deitado" enquanto o jogador segura a tecla
 	if deslizando and String(sprite.animation).begins_with("slide") and sprite.frame >= FRAME_DEITADO:
 		sprite.pause()
 		sprite.set_frame_and_progress(FRAME_DEITADO, 0.0)
@@ -238,46 +223,60 @@ func _on_frame_mudou() -> void:
 func _on_animacao_terminou() -> void:
 	if String(sprite.animation).begins_with("slide"):
 		levantando = false
-	elif sprite.animation == &"apple":
-		_maca_intro_ok = true
 
 
-# --- Efeitos visuais ---------------------------------------------
+# --- Efeitos visuais e Morte -------------------------------------
 
-# Pisca o sprite com uma cor (verde = item bom, vermelho = item ruim)
 func piscar(cor: Color) -> void:
-	if _tween_cor:
+	if _tween_cor != null and _tween_cor.is_running():
 		_tween_cor.kill()
 	sprite.modulate = cor
+	var cor_destino := Color(1.3, 1.05, 0.25) if com_maca else Color.WHITE
 	_tween_cor = create_tween()
-	_tween_cor.tween_property(sprite, "modulate", Color.WHITE, 0.35)
+	_tween_cor.tween_property(sprite, "modulate", cor_destino, 0.25)
 
 
-# Fica piscando (semitransparente) enquanto está invulnerável
 func piscar_invulneravel(duracao: float) -> void:
-	if _tween_cor:
+	if _tween_cor != null and _tween_cor.is_running():
 		_tween_cor.kill()
 	_tween_cor = create_tween()
-	var voltas: int = maxi(1, int(duracao / 0.24))
-	for i in voltas:
-		_tween_cor.tween_property(sprite, "modulate:a", 0.35, 0.12)
-		_tween_cor.tween_property(sprite, "modulate:a", 1.0, 0.12)
-	_tween_cor.tween_callback(func(): sprite.modulate = Color.WHITE)
+	var passos := int(duracao / 0.15)
+	for i in range(passos):
+		_tween_cor.tween_property(sprite, "modulate:a", 0.3, 0.075)
+		_tween_cor.tween_property(sprite, "modulate:a", 1.0, 0.075)
+	_tween_cor.tween_property(sprite, "modulate:a", 1.0, 0.01)
 
 
 func morrer() -> void:
 	if morreu:
 		return
-
 	morreu = true
-	velocity = Vector2.ZERO
-	if _tween_cor:
+	deslizando = false
+	levantando = false
+	if _tween_cor != null and _tween_cor.is_running():
 		_tween_cor.kill()
 	sprite.modulate = Color.WHITE
-	_parar_slide(false)
 
-	sprite.play("die")
-	await sprite.animation_finished
+	# Procura a animação de morte na lista de SpriteFrames
+	var anim_encontrada := &""
+	for nome in ["die", "death", "morrer", "morte"]:
+		if sprite.sprite_frames.has_animation(nome):
+			anim_encontrada = StringName(nome)
+			break
 
-	sprite.stop()
-	sprite.frame = sprite.sprite_frames.get_frame_count("die") - 1
+	if anim_encontrada != &"":
+		sprite.sprite_frames.set_animation_loop(anim_encontrada, false)
+		sprite.sprite_frames.set_animation_speed(anim_encontrada, 18.0) # Mais rápido (dura ~1.1s no total)
+		sprite.play(anim_encontrada)
+		
+		# Faz os sapatos sumirem já no meio da desintegração
+		var tw_sumir := create_tween()
+		tw_sumir.tween_interval(0.45)
+		tw_sumir.tween_property(sprite, "modulate:a", 0.0, 0.35)
+		
+		# Em vez de esperar todos os 21 frames vazios terminarem, espera apenas 0.85s e já abre o Game Over!
+		await get_tree().create_timer(1).timeout
+	else:
+		await get_tree().create_timer(1).timeout
+
+	sprite.hide()

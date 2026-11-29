@@ -43,7 +43,7 @@ Não há texto explicativo durante a partida: a mensagem é transmitida pela pr�
 | Ação | Teclas |
 |---|---|
 | Iniciar a corrida | `Espaço` ou `Enter` |
-| Pular | `Espaço`, `W` ou `↑` |
+| Pular | `W` ou `↑` |
 | Deslizar | `S` ou `↓` (mantida pressionada; o personagem permanece deitado por no mínimo 0,35 s e no máximo 0,8 s) |
 | Queda rápida | `S` ou `↓` pressionada durante o salto, para retornar ao chão mais depressa |
 | Usar Maçã Dourada, Escudo ou Relógio | `1`, `2` e `3` (ou botões da HUD) |
@@ -54,7 +54,7 @@ A lista de controles também é exibida no jogo, na tela de Configurações.
 ## 6. Mecânicas e Regras
 
 ### 6.1 Movimentação
-- A corrida é automática. A velocidade inicial é 10 (unidades por quadro) e aumenta com a pontuação, até o máximo de 25.
+- A corrida é automática. A velocidade inicial é 10 (unidades por quadro, em referência a 60 quadros por segundo) e aumenta com a pontuação, até o máximo de 25.
 - O jogador pula e desliza. Os itens aparecem em três alturas (chão, pulo curto e pulo alto): o deslize passa sob os obstáculos baixos, permite coletar os itens do chão e o pulo alcança os demais.
 
 ### 6.2 Itens e obstáculos
@@ -90,7 +90,7 @@ O jogador **ativa** o item antes do perigo (tecla ou botão). Escudo e Maçã Do
 - Só um efeito de cada tipo pode estar ativo por vez. Se o Escudo e a Maçã estiverem ativos juntos, o Escudo é consumido primeiro. O personagem muda de animação enquanto um item está ativo.
 
 ### 6.5 Dificuldade
-- Aumenta de forma contínua, sem fases separadas: a cada 5.000 de pontuação interna sobe um nível (máximo 2).
+- Aumenta de forma contínua, sem fases separadas: a cada 4.000 de pontuação interna sobe um nível (máximo 2). A velocidade segue a mesma escala: aumenta 1 ponto a cada 4.000 de pontuação interna, até o máximo de 25.
 - Nível 0: 1 placa por vez. Nível 1: grupos de até 2 placas. Nível 2: grupos de até 3 placas e, em metade das ocorrências, pombos aéreos.
 
 ### 6.6 Condições de derrota
@@ -111,7 +111,7 @@ As moedas são obtidas exclusivamente pela conversão de XP, e o saldo começa e
 
 ## 8. Loja
 
-Acessada pelo botão "Abrir Loja" da tela de fim de jogo. A tela exibe o saldo de moedas e, para cada item, a descrição, o preço em moedas e a quantidade que o jogador já possui. Os botões de compra ficam desabilitados quando o saldo é insuficiente. O botão "Voltar ao Menu" encerra a visita.
+Acessada pelo botão "Loja" do menu inicial e pelo botão "Abrir Loja" da tela de fim de jogo. A tela exibe o saldo de moedas e, para cada item, a descrição, o preço em moedas e a quantidade que o jogador já possui. Os botões de compra ficam desabilitados quando o saldo é insuficiente. O botão "Voltar ao Menu" encerra a visita.
 
 | Item | Preço (moedas) |
 |---|---|
@@ -146,18 +146,20 @@ flowchart LR
     J -->|Derrota| G[Fim de jogo]
     G -->|Voltar ao Menu| M
     G -->|Abrir Loja| L[Loja]
+    G -->|Jogar novamente| J
+    M -->|Loja| L
     L -->|Voltar ao Menu| M
 ```
 
 ### Wireframes das telas
 
-![Wireframes das telas e fluxo de navegação](imagens/wireframes_todas_as_telas.png)
+![Wireframes das telas e fluxo de navegação](../wireframes/wireframes_todas_as_telas.png)
 
 Os wireframes representam a organização dos elementos de cada tela (menu, jogo, fim de jogo, loja e configurações) e o fluxo de navegação entre elas.
 
 ## 12. Estrutura de Cenas do Godot
 
-![Estrutura de cenas do Godot](imagens/estrutura_de_cenas.png)
+![Estrutura de cenas do Godot](../estruturaDeCenas/estrutura_de_cenas.png)
 
 ```
 Autoload
@@ -165,7 +167,7 @@ Autoload
                                          # volumes, música do menu, SFX, atalhos de teclado
 
 res://cenas/
-├── Menu.tscn                       # Control: fundo, botões Jogar / Configurações / Sair
+├── Menu.tscn                       # Control: fundo, botões Jogar / Loja / Configurações / Sair
 ├── configuracoes.tscn              # Control: sliders de volume, lista de controles, Voltar
 ├── jogo.tscn                       # Node2D (jogo.gd): cena principal
 │   ├── ParallaxBackground          # (parallax_background.tscn)
@@ -185,14 +187,14 @@ res://scripts/
 jogo.gd · menino.gd · hud.gd · game_over.gd · menu.gd · configuracoes.gd · item_coletavel.gd · pombo.gd · dados_jogo.gd
 
 res://audios/
-menu.ogg (menu e configurações) · jogo.ogg (partida) · efeitos sonoros (.wav)
+trilhasSonoras/ (menu.ogg e jogo.ogg) · efeitosSonoros/ (.wav)
 ```
 
 ## 13. Casos de Uso
 
 Ator único: **Jogador**.
 
-![Diagrama de caso de uso](imagens/diagrama_caso_de_uso.png)
+![Diagrama de caso de uso](../diagramaCasoDeUso/diagrama_caso_de_uso.png)
 
 | ID | Caso de uso | Descrição |
 |---|---|---|
@@ -202,15 +204,16 @@ Ator único: **Jogador**.
 | UC04 | Coletar item | Colide com item saudável ou prejudicial e altera vida e XP |
 | UC05 | Usar item de proteção | Ativa Maçã Dourada, Escudo ou Relógio (teclas 1 a 3 ou botões) |
 | UC06 | Consultar pontuação e recorde | Acompanha na HUD e na tela de fim de jogo |
-| UC07 | Acessar a loja | Abre a loja pela tela de fim de jogo |
+| UC07 | Acessar a loja | Abre a loja pelo menu inicial ou pela tela de fim de jogo |
 | UC08 | Comprar item | Troca moedas por unidades de item de proteção |
 | UC09 | Voltar ao menu | A partir da tela de fim de jogo ou da loja |
 | UC10 | Ajustar volume | Altera volume de música e efeitos na tela de Configurações |
 | UC11 | Sair | Encerra pela opção "Sair" do menu |
+| UC12 | Jogar novamente | Inicia uma nova corrida a partir da tela de fim de jogo |
 
 ## 14. MVP (versão mínima jogável)
 
-![MVP e evolução do jogo](imagens/mvp.png)
+![MVP e evolução do jogo](../mvp/mvp.png)
 
 O MVP é o ciclo completo: **menu → corrida → coleta e obstáculos → barra de vida → fim de jogo → nova partida**, com pontuação e recorde. A loja, os itens de proteção, as configurações de áudio e os efeitos sonoros foram acrescentados sobre esse núcleo.
 

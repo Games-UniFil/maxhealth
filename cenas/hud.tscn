@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d0lfjm3t1eg5i"]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
-[ext_resource type="Texture2D" path="res://IMGS/maça.png" id="2_maca"]
-[ext_resource type="Texture2D" path="res://IMGS/escudo.png" id="3_escudo"]
-[ext_resource type="Texture2D" path="res://IMGS/Relogio.png" id="4_relogio"]
+[ext_resource type="Texture2D" path="res://sprites/itens especiais/maca.png" id="2_maca"]
+[ext_resource type="Texture2D" path="res://sprites/itens especiais/escudo.png" id="3_escudo"]
+[ext_resource type="Texture2D" path="res://sprites/itens especiais/Relogio.png" id="4_relogio"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")

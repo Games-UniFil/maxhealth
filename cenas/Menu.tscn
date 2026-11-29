@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0tbc6gli0eq5"]
 
 [ext_resource type="Script" uid="uid://csoiup75v5q3c" path="res://scripts/menu.gd" id="1_l5xrt"]
-[ext_resource type="Texture2D" uid="uid://cvf0qmqemx7av" path="res://IMGS/menu.jpg" id="2_l5xrt"]
+[ext_resource type="Texture2D" uid="uid://d1jmjrv0pwp74" path="res://sprites/menu/menu.jpg" id="2_l5xrt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5xrt"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -10,6 +10,9 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoxbi"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loja1"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="Control" type="Control" unique_id=1864098124]
@@ -23,6 +26,7 @@ script = ExtResource("1_l5xrt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970147757]
 texture_filter = 1
+position = Vector2(0, -3)
 scale = Vector2(0.84390515, 0.8424479)
 texture = ExtResource("2_l5xrt")
 centered = false
@@ -39,15 +43,23 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_l5xrt")
 [node name="config_btn" type="Button" parent="." unique_id=326832564]
 layout_mode = 0
 offset_left = 394.0
-offset_top = 344.0
+offset_top = 438.0
 offset_right = 753.0
-offset_bottom = 428.0
+offset_bottom = 522.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_w5wjc")
 
 [node name="quit_btn" type="Button" parent="." unique_id=634920551]
 layout_mode = 0
 offset_left = 394.0
-offset_top = 438.0
+offset_top = 532.0
 offset_right = 753.0
-offset_bottom = 522.0
+offset_bottom = 616.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_qoxbi")
+
+[node name="shop_btn" type="Button" parent="." unique_id=1672712578]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 344.0
+offset_right = 753.0
+offset_bottom = 428.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_loja1")

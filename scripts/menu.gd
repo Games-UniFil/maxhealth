@@ -2,17 +2,23 @@ extends Control
 
 func _ready():
 	$play_btn.pressed.connect(_on_play_pressed)
+	$shop_btn.pressed.connect(_on_shop_pressed)
 	$config_btn.pressed.connect(_on_config_pressed)
 	$quit_btn.pressed.connect(_on_quit_pressed)
 	DadosJogo.tocar_musica_menu()
 
 
 func _on_play_pressed():
-	get_tree().change_scene_to_file("res://cenas/jogo.tscn")
+	DadosJogo.mudar_cena("res://cenas/jogo.tscn")
+
+
+func _on_shop_pressed():
+	DadosJogo.mudar_cena("res://cenas/loja.tscn")
 
 
 func _on_config_pressed():
-	get_tree().change_scene_to_file("res://cenas/configuracoes.tscn")
+	DadosJogo.mudar_cena("res://cenas/configuracoes.tscn")
+
 
 
 func _on_quit_pressed():

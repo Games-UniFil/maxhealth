@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxf1wi7jj5rgc"]
 
-[ext_resource type="Texture2D" uid="uid://r2mk7bfdlyjq" path="res://IMGS/pigeon_fiy-Sheet.png" id="1_qfbxl"]
+[ext_resource type="Texture2D" path="res://sprites/obstaculos/pombo.png" id="1_qfbxl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o03b5"]
 atlas = ExtResource("1_qfbxl")

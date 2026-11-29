@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dunekchvlilmb"]
 
-[ext_resource type="Texture2D" uid="uid://dmoob2bq3hgoq" path="res://IMGS/bg1.jpg" id="1_4oksi"]
-[ext_resource type="Texture2D" uid="uid://b53n2ol6bujk" path="res://IMGS/bg2.png" id="2_qddg2"]
-[ext_resource type="Texture2D" uid="uid://dnl581ir3p7jd" path="res://IMGS/bgg1.png" id="3_q4s45"]
-[ext_resource type="Texture2D" uid="uid://ce6aymxgdu14d" path="res://IMGS/bgg2.png" id="4_h13kd"]
-[ext_resource type="Texture2D" uid="uid://cwn45qo2k0ih7" path="res://IMGS/bgg3.png" id="5_8r27n"]
+[ext_resource type="Texture2D" path="res://sprites/plano de fundo/ceu1.jpg" id="1_4oksi"]
+[ext_resource type="Texture2D" path="res://sprites/plano de fundo/ceu2.png" id="2_qddg2"]
+[ext_resource type="Texture2D" path="res://sprites/plano de fundo/predio1.png" id="3_q4s45"]
+[ext_resource type="Texture2D" path="res://sprites/plano de fundo/predio2.png" id="4_h13kd"]
+[ext_resource type="Texture2D" path="res://sprites/plano de fundo/predio3.png" id="5_8r27n"]
 
 [node name="ParallaxBackground" type="ParallaxBackground" unique_id=513268994]
 
