@@ -100,8 +100,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Pular: W ou SETA PARA CIMA
 Deslizar (segure): S ou SETA PARA BAIXO
-Usar itens: teclas 1, 2 e 3 (ou clique nos botões)
-Iniciar a partida: ESPAÇO ou ENTER"
+Usar itens: teclas 1, 2 e 3 (ou clique nos botões)"
 horizontal_alignment = 1
 
 [node name="Voltar" type="Button" parent="Centro/Caixa" unique_id=118844088]
