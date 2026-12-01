@@ -1,6 +1,6 @@
 # Game Design Document — MaxHealth
 
-> Documento alinhado à versão atual do jogo (build Web, Godot 4.6). Em caso de divergência com versões anteriores da documentação, prevalece o conteúdo deste documento.
+> Documento alinhado à versão atual do jogo (build Web, Godot 4.6).
 
 ## 1. Ficha Técnica
 
@@ -12,7 +12,7 @@
 | Plataforma | Navegador (exportação HTML5/Web), sem instalação |
 | Dispositivo-alvo | PC/notebook com teclado (sem suporte mobile) |
 | Servidor / banco de dados / APIs | Não utiliza. Jogo 100% estático e client-side |
-| Publicação | GitHub Pages e Game Store da Computação UniFil (repositório público) |
+| Publicação | GitHub Pages (repositório público) |
 | Tema | Saúde e bem-estar (ODS 3 — ONU) |
 | Equipe | 4 integrantes (ver README) |
 
@@ -42,7 +42,8 @@ Não há texto explicativo durante a partida: a mensagem é transmitida pela pr�
 
 | Ação | Teclas |
 |---|---|
-| Iniciar a corrida | `Espaço` ou `Enter` |
+| Iniciar a partida | Botão `Jogar` do menu; a corrida começa após contagem regressiva (3, 2, 1 e VAI!) |
+| Jogar novamente | `Espaço` ou `Enter` na tela de fim de jogo (botão em foco) |
 | Pular | `W` ou `↑` |
 | Deslizar | `S` ou `↓` (mantida pressionada; o personagem permanece deitado por no mínimo 0,35 s e no máximo 0,8 s) |
 | Queda rápida | `S` ou `↓` pressionada durante o salto, para retornar ao chão mais depressa |
@@ -54,7 +55,7 @@ A lista de controles também é exibida no jogo, na tela de Configurações.
 ## 6. Mecânicas e Regras
 
 ### 6.1 Movimentação
-- A corrida é automática. A velocidade inicial é 10 (unidades por quadro, em referência a 60 quadros por segundo) e aumenta com a pontuação, até o máximo de 25.
+- A corrida é automática e precedida por contagem regressiva (3, 2, 1 e VAI!). A velocidade inicial é 13 (unidades por quadro, em referência a 60 quadros por segundo) e aumenta de forma contínua com a pontuação, até o máximo de 32.
 - O jogador pula e desliza. Os itens aparecem em três alturas (chão, pulo curto e pulo alto): o deslize passa sob os obstáculos baixos, permite coletar os itens do chão e o pulo alcança os demais.
 
 ### 6.2 Itens e obstáculos
@@ -67,7 +68,8 @@ A lista de controles também é exibida no jogo, na tela de Configurações.
 | Obstáculo aéreo | pombo (aparece na dificuldade máxima) | Derrota imediata (sem proteção ativa) |
 
 - Itens saudáveis e prejudiciais surgem com 50% de chance cada, a intervalos de 450 a 900 px.
-- Itens e obstáculos nunca nascem a menos de 400 px um do outro.
+- Itens não nascem a menos de 400 px de um obstáculo, e obstáculos não nascem a menos de 250 px de um item.
+- Quando o personagem colide com um obstáculo enquanto cai e está acima dele, é impulsionado para cima, sem sofrer dano e sem consumir proteção.
 
 ### 6.3 Barra de vida
 - Escala de 0 a 100, começando em **50**.
@@ -90,7 +92,7 @@ O jogador **ativa** o item antes do perigo (tecla ou botão). Escudo e Maçã Do
 - Só um efeito de cada tipo pode estar ativo por vez. Se o Escudo e a Maçã estiverem ativos juntos, o Escudo é consumido primeiro. O personagem muda de animação enquanto um item está ativo.
 
 ### 6.5 Dificuldade
-- Aumenta de forma contínua, sem fases separadas: a cada 4.000 de pontuação interna sobe um nível (máximo 2). A velocidade segue a mesma escala: aumenta 1 ponto a cada 4.000 de pontuação interna, até o máximo de 25.
+- Aumenta de forma contínua, sem fases separadas: a cada 3.000 de pontuação interna (300 pontos exibidos) sobe um nível, até o máximo de 2. A velocidade aumenta 1 unidade a cada 3.000 de pontuação interna, até o máximo de 32. O intervalo entre grupos de obstáculos diminui a cada nível.
 - Nível 0: 1 placa por vez. Nível 1: grupos de até 2 placas. Nível 2: grupos de até 3 placas e, em metade das ocorrências, pombos aéreos.
 
 ### 6.6 Condições de derrota
@@ -103,8 +105,8 @@ O jogador **ativa** o item antes do perigo (tecla ou botão). Escudo e Maçã Do
 |---|---|
 | Pontos | Acumulados pela distância percorrida (pontuação interna ÷ 10), mais bônus de **+100** por barra cheia |
 | Recorde | Maior pontuação da sessão, exibido durante a corrida e na tela de fim de jogo |
-| XP | Gerado **apenas** por itens saudáveis (+50 cada) |
-| Moedas | **100 XP = 1 moeda** (2 itens saudáveis = 1 moeda), convertidas automaticamente durante a corrida |
+| XP | Gerado por itens saudáveis (+50 cada) e pela distância percorrida (1 XP por ponto de distância, sem contar o bônus de barra cheia) |
+| Moedas | **100 XP = 1 moeda**, convertidas automaticamente durante a corrida |
 | Moedas da partida | Exibidas na tela de fim de jogo como "Moedas ganhas" |
 
 As moedas são obtidas exclusivamente pela conversão de XP, e o saldo começa em zero. Moedas, estoque de itens e recorde permanecem durante a sessão do navegador.
@@ -125,14 +127,15 @@ Tela acessada pelo menu inicial:
 - **Volume da música** e **Volume dos efeitos (SFX)**, de 0 a 100% (padrão 80%).
 - Lista dos controles do jogo.
 - Os volumes são **salvos no navegador** (arquivo de configuração do Godot) e reaplicados nas próximas visitas.
-- Botão "Voltar" (ou `Esc`) retorna ao menu.
+- Botão "Voltar ao Menu" (ou `Esc`) retorna ao menu.
 
 ## 10. HUD (durante a partida)
 
 - **Barra de vida** com zona vermelha, zona verde e ponteiro animado.
 - **Pontuação** e **recorde**.
 - **Saldo de moedas** ("MOEDAS: N").
-- **Botões de itens** `[1] ×N`, `[2] ×N`, `[3] ×N`, com a quantidade em estoque; mostram o estado ativo e, no Relógio, a contagem regressiva.
+- **Botões de itens** `[1] xN`, `[2] xN`, `[3] xN`, com a quantidade em estoque; mostram o estado ativo e, no Relógio, o tempo restante.
+- **Contagem regressiva inicial** (3, 2, 1 e VAI!), exibida no centro da tela antes da corrida.
 - **Avisos temporários** ("ESCUDO PROTEGEU!", "MAÇÃ DOURADA: REVIVEU!", "BARRA CHEIA! +100 PONTOS").
 
 ## 11. Estrutura de Telas e Navegação
@@ -155,7 +158,7 @@ flowchart LR
 
 ![Wireframes das telas e fluxo de navegação](../wireframes/wireframes_todas_as_telas.png)
 
-Os wireframes representam a organização dos elementos de cada tela (menu, jogo, fim de jogo, loja e configurações) e o fluxo de navegação entre elas.
+Os wireframes representam a organização dos elementos de cada tela (menu, jogo, fim de jogo, loja e configurações) e o fluxo de navegação entre elas. As trocas de tela utilizam transição de escurecimento (fade).
 
 ## 12. Estrutura de Cenas do Godot
 
@@ -164,7 +167,8 @@ Os wireframes representam a organização dos elementos de cada tela (menu, jogo
 ```
 Autoload
 └── DadosJogo (scripts/dados_jogo.gd)   # moedas, XP, recorde, estoque e preços dos itens,
-                                         # volumes, música do menu, SFX, atalhos de teclado
+                                         # volumes, músicas do menu e da partida, SFX, atalhos de teclado,
+                                         # cursor personalizado e transição entre cenas
 
 res://cenas/
 ├── Menu.tscn                       # Control: fundo, botões Jogar / Loja / Configurações / Sair
@@ -174,8 +178,8 @@ res://cenas/
 │   ├── Camera2D
 │   ├── chao                        # (chao.tscn)
 │   ├── Menino                      # (menino.tscn) CharacterBody2D + AnimatedSprite2D
-│   ├── MSG_INI                     # (MSG_INI.tscn) mensagem inicial, pontos e recorde
-│   ├── Musica                      # trilha da partida
+│   ├── MSG_INI                     # (MSG_INI.tscn) contagem inicial, pontos e recorde
+│   ├── Musica                      # AudioStreamPlayer
 │   └── HUD                         # (hud.tscn) CanvasLayer
 ├── game_over.tscn                  # CanvasLayer, instanciada ao fim da partida
 ├── loja.tscn (+ loja.gd)           # Control: 3 itens + botão de voltar
@@ -198,7 +202,7 @@ Ator único: **Jogador**.
 
 | ID | Caso de uso | Descrição |
 |---|---|---|
-| UC01 | Jogar partida | Escolhe "Jogar" no menu e inicia a corrida com Espaço ou Enter |
+| UC01 | Jogar partida | Escolhe "Jogar" no menu e inicia a corrida após a contagem regressiva |
 | UC02 | Pular | Desvia de obstáculos e alcança itens elevados |
 | UC03 | Deslizar | Passa por baixo de elementos altos |
 | UC04 | Coletar item | Colide com item saudável ou prejudicial e altera vida e XP |
@@ -209,7 +213,7 @@ Ator único: **Jogador**.
 | UC09 | Voltar ao menu | A partir da tela de fim de jogo ou da loja |
 | UC10 | Ajustar volume | Altera volume de música e efeitos na tela de Configurações |
 | UC11 | Sair | Encerra pela opção "Sair" do menu |
-| UC12 | Jogar novamente | Inicia uma nova corrida a partir da tela de fim de jogo |
+| UC12 | Jogar novamente | Inicia uma nova corrida a partir da tela de fim de jogo (botão ou Espaço/Enter) |
 
 ## 14. MVP (versão mínima jogável)
 
@@ -232,7 +236,7 @@ O MVP é o ciclo completo: **menu → corrida → coleta e obstáculos → barra
 
 ## 16. Áudio e Arte
 
-- **Arte:** pixel art produzida em LibreSprite (personagem, itens, obstáculos, cenário).
+- **Arte:** pixel art produzida em LibreSprite (personagem, itens, obstáculos, cenário, telas de menu, loja e configurações e cursor).
 - **Trilha sonora:** produzida pela equipe, em duas faixas (menu e partida), com repetição contínua.
 - **Efeitos sonoros:** sons de coleta de itens saudáveis e de itens prejudiciais; o volume é controlado nas Configurações.
 

@@ -4,6 +4,10 @@
 
 Projeto de Extensão Curricular do curso de Ciência da Computação da UniFil, desenvolvido na Godot Engine 4.6 e exportado para HTML5/Web. O jogo é executado diretamente no navegador, sem necessidade de instalação.
 
+## Jogar
+
+A versão Web está disponível em [lucasg103.github.io/MaxHealth-Game](https://lucasg103.github.io/MaxHealth-Game/), diretamente no navegador, sem instalação.
+
 ## Sobre o jogo
 
 No MaxHealth, o personagem corre automaticamente por uma rua da cidade. O jogador deve coletar itens saudáveis, evitar itens prejudiciais e desviar de obstáculos. Cada escolha produz consequência imediata na barra de vida, o que transforma hábitos do cotidiano em dinâmica de jogo.
@@ -14,11 +18,12 @@ O projeto está alinhado ao ODS 3 (Saúde e Bem-Estar) da Organização das Naç
 
 | Ação | Teclas |
 |---|---|
-| Iniciar a corrida | `Espaço` ou `Enter` |
+| Iniciar a partida | Botão **Jogar** do menu (a corrida começa após contagem regressiva) |
 | Pular | `W` ou `↑` |
 | Deslizar | `S` ou `↓` (mantida pressionada) |
 | Queda rápida | `S` ou `↓` pressionada durante o salto |
 | Usar Maçã Dourada, Escudo ou Relógio | `1`, `2` e `3` (ou botões da HUD) |
+| Jogar novamente | `Espaço` ou `Enter` na tela de fim de jogo (botão em foco) |
 
 O jogo requer computador com navegador atualizado e teclado. Não há suporte a dispositivos móveis. A lista de controles também é exibida na tela de Configurações.
 
@@ -26,9 +31,10 @@ O jogo requer computador com navegador atualizado e teclado. Não há suporte a 
 
 - **Itens saudáveis** (maçã, brócolis e peso) aumentam a barra de vida e geram XP.
 - **Itens prejudiciais** (refrigerante, hambúrguer e donut) reduzem a barra de vida.
-- **Obstáculos** (placas e pombos) causam derrota imediata, exceto quando há proteção ativa.
+- **Obstáculos** (placas e pombos) causam derrota imediata, exceto quando há proteção ativa ou quando o personagem cai sobre eles, situação em que é impulsionado para cima.
 - **Barra de vida:** a partida termina quando a barra atinge a zona vermelha. Ao ser completada, a barra concede pontos extras e retorna ao ponto médio.
-- **Progressão:** o XP acumulado é convertido em moedas, utilizadas na loja, acessível pelo menu inicial e pela tela de fim de jogo, para adquirir itens de proteção.
+- **Progressão:** o XP, gerado pelos itens saudáveis e pela distância percorrida, é convertido em moedas (100 XP = 1 moeda), utilizadas na loja, acessível pelo menu inicial e pela tela de fim de jogo, para adquirir itens de proteção.
+- **Início da partida:** contagem regressiva exibida na tela antes da corrida.
 - **Dificuldade:** a velocidade e a quantidade de obstáculos aumentam de forma gradual e contínua, sem fases separadas.
 - **Sessão de jogo:** moedas, estoque de itens e recorde permanecem durante a sessão do navegador, e os volumes de música e efeitos ficam salvos no navegador.
 
@@ -62,7 +68,7 @@ Menu → Jogo → Fim de jogo → (Jogar novamente, Loja ou Menu). O menu també
 - **Engine:** Godot Engine 4.6 (2D, exportação HTML5/Web, sem threads)
 - **Arte:** LibreSprite (pixel art)
 - **Áudio:** BeepBox (trilha) e ferramentas gratuitas de edição (efeitos sonoros)
-- **Versionamento e publicação:** GitHub, GitHub Pages e Game Store da Computação UniFil
+- **Versionamento e publicação:** GitHub e GitHub Pages
 
 O projeto não possui orçamento e utiliza apenas ferramentas gratuitas. Também não depende de servidores externos, APIs ou banco de dados remoto.
 
@@ -81,7 +87,7 @@ MaxHealth-Game/
 
 ## Execução do projeto
 
-O projeto é aberto no Godot Engine 4.6 por meio da importação da raiz do repositório (arquivo `project.godot`) e executado com a tecla F5. A versão Web é gerada pelo preset *Web* do Godot, sem suporte a threads.
+O projeto é aberto no Godot Engine 4.6 por meio da importação da raiz do repositório (arquivo `project.godot`) e executado com a tecla F5. A versão Web é gerada pelo preset *Web* do Godot, sem suporte a threads, e publicada na branch `gh-pages`.
 
 ## Equipe
 
@@ -102,6 +108,3 @@ O projeto é aberto no Godot Engine 4.6 por meio da importação da raiz do repo
 
 O jogo pode ser utilizado em escolas, projetos sociais e atividades comunitárias como apoio pedagógico. Por ser gratuito e acessível por link, sem necessidade de instalação, busca democratizar o acesso à educação em saúde.
 
-## Projeto de extensão
-
-Ao término do projeto, o repositório e os artefatos associados serão transferidos para o GitHub da UniFil.

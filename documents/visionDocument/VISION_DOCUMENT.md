@@ -36,16 +36,16 @@ Os hábitos se tornam mecânica de jogo:
 | Jogo 2D, estático e client-side | Sem servidor, API, banco de dados ou autenticação; todos os arquivos locais |
 | Exportação HTML5, sem instalação | Build Web executado no navegador |
 | Mecânica cíclica e rejogável | Corrida infinita com recorde e progressão por moedas |
-| Publicação | GitHub Pages e Game Store da Computação UniFil (repositório público) |
+| Publicação | GitHub Pages (repositório público) |
 | Acesso livre | Gratuito, sem cadastro nem login |
 
 ## 6. Mecânicas Centrais
 
 - O personagem corre automaticamente, e o jogador pula e desliza para desviar de obstáculos e alcançar itens.
 - Itens saudáveis aumentam a barra de vida e geram XP; itens prejudiciais reduzem a barra de vida.
-- Obstáculos causam derrota imediata, exceto quando há item de proteção ativo.
+- Obstáculos causam derrota imediata, exceto quando há item de proteção ativo ou quando o personagem cai sobre eles, caso em que é impulsionado para cima.
 - A barra de vida possui zona vermelha, que encerra a partida, e zona verde. Ao ser completada, concede pontos extras e retorna ao ponto médio.
-- O XP acumulado é convertido em moedas para a compra de itens consumíveis na loja.
+- O XP, gerado pelos itens saudáveis e pela distância percorrida, é convertido em moedas para a compra de itens consumíveis na loja.
 - A velocidade e a quantidade de obstáculos aumentam gradualmente, sem fases separadas.
 - A tela de Configurações permite ajustar o volume da música e dos efeitos, com preferência mantida no navegador.
 - A HUD exibe barra de vida, pontuação, recorde, saldo de moedas e botões de itens.
@@ -58,28 +58,18 @@ Os detalhes completos constam no [Game Design Document](../gameDesignDocument/GA
 - **Plataforma:** navegador (HTML5), sem instalação; exclusivo para PC com teclado.
 - **Infraestrutura:** nenhuma dependência de servidor, banco de dados ou serviço externo.
 - **Orçamento:** nenhum; utilização exclusiva de ferramentas gratuitas (Godot, LibreSprite, BeepBox e GitHub).
-- **Publicação:** GitHub Pages, conforme exigência da extensão, e Game Store da Computação UniFil.
-- **Desempenho:** pacote do jogo mantido enxuto, para uso em computadores escolares.
+- **Publicação:** GitHub Pages, conforme exigência da extensão.
+- **Desempenho:** execução diretamente no navegador, sem instalação, em computadores comuns.
 
 ## 8. Entregas Finais
 
 - Jogo exportado para Web e hospedado no GitHub Pages, com link direto no portfólio.
-- Submissão do jogo na Game Store da Computação UniFil, a partir do repositório público do projeto.
 - Repositório público com código-fonte, assets, documentação e build.
 - Portfólio completo e atualizado, com documentação, vídeo e relatórios.
 - Relatório de impacto social.
 - Fotos para divulgação institucional.
-- Transferência do repositório para o GitHub da UniFil ao término do projeto.
 
-## 9. Estratégia de Avaliação de Impacto
-
-Como o jogo não coleta dados, por não utilizar servidor nem serviços externos, o impacto é avaliado fora do jogo:
-
-- sessões de teste com público-alvo (estudantes e educadores), com observação direta;
-- questionário externo curto, aplicado antes e depois da sessão, sobre percepção do tema e usabilidade;
-- registro das respostas e das conclusões no relatório de impacto social, sem dados pessoais.
-
-## 10. Critérios de Sucesso
+## 9. Critérios de Sucesso
 
 - Mecânicas essenciais implementadas e funcionando de forma estável.
 - Navegação completa entre todas as telas: menu, jogo, fim de jogo, loja e configurações.
@@ -87,7 +77,7 @@ Como o jogo não coleta dados, por não utilizar servidor nem serviços externos
 - Jogo acessível online por link direto, com carregamento em tempo razoável em computadores comuns.
 - Todos os itens de entrega da extensão cumpridos e documentados.
 
-## 11. Equipe
+## 10. Equipe
 
 | Nome | Função |
 |---|---|
