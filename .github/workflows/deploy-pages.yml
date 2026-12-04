@@ -1,0 +1,84 @@
+name: Exportar para GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.6.3
+
+jobs:
+  build:
+    name: Exportar versão Web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache da Godot
+        id: cache-godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ runner.os }}-${{ env.GODOT_VERSION }}-web-nothreads
+
+      - name: Baixar a Godot e o template Web
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          editor="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -O "$base/$editor.zip" -O "$base/$templates" -O "$base/SHA512-SUMS.txt"
+          grep -E " ($editor\.zip|$templates)\$" SHA512-SUMS.txt | sha512sum --check --strict
+
+          mkdir -p ~/godot
+          unzip -q "$editor.zip" -d ~/godot
+          mv ~/godot/"$editor" ~/godot/godot
+
+          # O preset Web não usa threads, então só o template "nothreads" é necessário.
+          destino=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$destino"
+          unzip -q -j "$templates" templates/version.txt templates/web_nothreads_release.zip -d "$destino"
+
+      - name: Importar os recursos
+        run: ~/godot/godot --headless --import
+
+      - name: Exportar o jogo
+        run: |
+          mkdir -p build/web
+          ~/godot/godot --headless --export-release "Web" build/web/index.html
+
+          # Garante que a exportação gerou os arquivos principais antes de publicar.
+          for arquivo in index.html index.js index.wasm index.pck; do
+            test -s "build/web/$arquivo" || { echo "::error::build/web/$arquivo não foi gerado"; exit 1; }
+          done
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
